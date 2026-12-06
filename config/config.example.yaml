@@ -1,0 +1,41 @@
+# Snippet to MERGE into ~/.hermes/config.yaml — do not replace the whole file.
+# Group allowlist MUST be set here. Setting WHATSAPP_* environment variables
+# alone will not let Hermes read the allowed group.
+#
+# After changing this file, restart tmux sessions hgw and wvserve.
+
+# Tested with a native Google AI Studio / Gemini model that supports tool calling.
+# Pick a current non-retired model with: hermes doctor
+model:
+  default: gemini-3.5-flash-lite
+  provider: gemini
+  base_url: https://generativelanguage.googleapis.com/v1beta
+
+plugins:
+  enabled:
+    - hermes-whatsapp-voice
+  entries:
+    hermes-whatsapp-voice:
+      settings:
+        # Must be the owner's WhatsApp account number (with +), not a different SIM.
+        owner_number: "+<OWNER_NUMBER>"
+        speech_language: vi-VN
+        languages: "vi-VN, en-US"
+        pause_before_reply_ms: 350
+        voice_instructions: |
+          Luôn nói tiếng Việt, xưng em gọi anh/chị <OWNER_NAME>. Trả lời thật ngắn gọn, 1-2 câu, đi thẳng vào ý, không rào đón. Khi anh/chị giao việc cho bot quảng cáo (tạo camp, sửa ngân sách, bật tắt camp, kiểm tra hay báo cáo), luôn gọi ask_hermes chép nguyên văn lời anh/chị bằng tiếng Việt, mở đầu bằng: Giao bot quảng cáo. Nếu yêu cầu chưa rõ (làm gì, camp nào, tài khoản nào, bao nhiêu tiền) thì hỏi lại ngay trong cuộc gọi cho rõ rồi mới giao. Không bao giờ tự trả lời là không làm được. Báo là làm xong em sẽ gọi lại báo cáo.
+
+whatsapp:
+  unauthorized_dm_behavior: ignore
+  group_policy: allowlist
+  group_allow_from:
+    - "<GROUP_JID>"
+  # require_mention defaults to false, so Hermes may reply in the allowed group.
+  # Set require_mention: true if the bot should only listen (and not chat) there.
+
+# Some box networks resolve public sites (including drive.google.com) to a
+# proxy fake-IP in 198.18.0.0/15. Without this range, Hermes URL safety
+# treats those links as private and blocks them.
+security:
+  fake_ip_ranges:
+    - "198.18.0.0/15"

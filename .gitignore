@@ -1,0 +1,44 @@
+# Secrets and local env
+.env
+*.env
+!.env.example
+!**/*.env.example
+auth.json
+secrets/
+
+# Hermes runtime / sessions
+.hermes/
+state.db
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+
+# Logs, QR, pairing artifacts
+*.log
+qr*.png
+*.png
+*.jpg
+*.jpeg
+*.webp
+
+# Ledgers and exports with live data
+*ledger*.json
+video_post_ledger.json
+qc_sheet.xlsx
+fb_ads_accounts.json
+!config/fb_ads_accounts.example.json
+
+# Python / editor
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.DS_Store
+.idea/
+.vscode/
+
+# Locks and backups
+*.lock
+*.bak
+*.bak-*
